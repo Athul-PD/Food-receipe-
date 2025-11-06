@@ -1,0 +1,218 @@
+header{
+    width: 100%;
+    height: 10vh;
+    padding: 10px 20px;
+}
+.header{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+/* make header a positioned ancestor so absolute menus are placed relative to it */
+.header{
+    position: relative;
+}
+/* ensure header sits above page content so mobile menu is visible */
+.header{
+    z-index: 1200;
+}
+.left_header_section{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+.logo_img{
+    width:40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+.left_header_section strong{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+.left_header_section span{
+    color: rgb(143, 38, 143);
+}
+.middle_header_section{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.middle_header_section li {
+    list-style: none;
+    margin: 0;
+    padding: 4px 8px;
+    font-weight: 500;
+    color: black; 
+    background: transparent;
+    cursor: pointer;
+}
+
+.middle_header_section a {
+    color: inherit;
+    text-decoration: none;
+    background: transparent;
+    display: inline-block;
+}
+
+.middle_header_section a.active li,
+.middle_header_section a[aria-current="page"] li {
+    color: rgb(143, 38, 143);
+    font-weight: 700;
+}
+
+.middle_header_section li:hover,
+.middle_header_section a:hover li {
+    color: rgb(143, 38, 143);
+    font-weight: 700;
+}
+.right_header_section{
+    display: flex;
+    gap: 0.8rem;
+}
+.inputDiv{
+    position: relative;
+}
+input{
+    width: 200px;
+    height: 30px;
+    padding: 2px 15px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: black;
+    background-color: rgba(145, 203, 232, 0.2);
+}
+
+.search_icon{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-60%);
+    right: 10px;
+    color: black;
+}
+.contact_me{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.contact_icon{
+    display: block;
+    color: white;
+}
+.menus{
+    display: none;
+}
+/* hide mobile-only search on larger screens by default */
+.mobile-search{
+    display: none;
+}
+
+.menu-button {
+    border: none;
+    background: transparent;
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .menu-button {
+        display: inline-flex;
+    }
+
+    .header{
+        padding: 0 12px;
+    }
+
+    .middle_header_section{
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        gap: 0;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        z-index: 999;
+        transform-origin: top;
+        transition: transform 0.18s ease, opacity 0.18s ease;
+        opacity: 0;
+    }
+
+    /* when menu is open the .open class will set display:flex */
+    .middle_header_section.open{
+        display: flex;
+        padding: 8px 0;
+        /* limit height so it doesn't overflow the viewport */
+        max-height: calc(100vh - 10vh - 16px);
+        overflow-y: auto;
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    /* Mobile search styling */
+    .mobile-search {
+        display: none;
+        padding: 16px;
+        width: 100%;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mobile-search .inputDiv {
+        width: 100%;
+        margin: 0;
+    }
+
+    .mobile-search .input {
+        width: 100%;
+        height: 40px;
+        background-color: #f5f5f5;
+    }
+
+    .middle_header_section a{
+        width: 100%;
+        display: block;
+        padding: 12px 16px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .middle_header_section a, .middle_header_section li {
+        color: #222;
+    }
+
+    .middle_header_section li{
+        padding: 0;
+        margin: 0;
+        text-align: left;
+    }
+
+    .right_header_section .inputDiv {
+        display: none;
+    }
+
+    .contact_me {
+        display: none;
+    }
+
+    /* Show mobile search in menu */
+    .middle_header_section.open .mobile-search {
+        display: block;
+    }
+    .mobile-search .inputDiv,
+    .mobile-search .input {
+        width: 100%;
+    }
+}
+

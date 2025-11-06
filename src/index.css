@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+
+/* =========================
+   🌐 CSS BASE / NORMALIZE SETUP
+   ========================= */
+
+/* 1️⃣ Reset default browser styles */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2️⃣ Set default font and smooth rendering */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --bg-light: #ffff;
+  --text-dark: #212529;
+  --transition-fast: 0.3s ease;
+}
+
+[data-theme='dark']{
+  --transition-fast: 0.3s ease;
+}
+
+/* 3️⃣ Make body take full height and width */
+body {
+  min-height: 100vh;
+  width: 100%;
+  font-family:  'Poppins',sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* 4️⃣ Remove default list and link styles */
+ul,
+ol {
+  list-style: none;
+}
+
+li{
+  list-style-type: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a .active{
+  color: gold;
+  background-color: gold;
+}
+
+/* 5️⃣ Remove image spacing & make responsive */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 6️⃣ Remove button & input default styles */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* 7️⃣ Cursor pointer for buttons */
+button {
+  cursor: pointer;
+}
+
+
+/* 9️⃣ Selection color */
+::selection {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+/* 🔟 Scrollbar styling*/
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
