@@ -2,7 +2,7 @@ import axios from 'axios'
 import { createContext, useEffect, useState } from 'react'
 import {createBrowserRouter,createRoutesFromElements,RouterProvider,Route} from 'react-router-dom';
 import './App.css'
-import Main from './components/Main/main'
+import Main from './components/Main/Main'
 import AllReceipes from './components/Main/AllReceipes';
 import Favourites from './components/Main/Favourites';
 import Layout from './components/Main/Layout';
